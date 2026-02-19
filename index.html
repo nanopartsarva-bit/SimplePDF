@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pro Image Converter</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+</head>
+<body>
+    <div id="dropOverlay" class="drop-overlay">Lepaskan Gambar Di Sini</div>
+
+    <canvas id="bgCanvas"></canvas>
+
+    <main class="gallery-board" id="dropZone">
+        <label for="fileInput" class="upload-trigger card-style" title="Klik atau Seret Gambar ke Sini">
+            <div class="icon-plus">+</div>
+            <span>Tambah/Seret File</span>
+        </label>
+        <input type="file" id="fileInput" accept="image/*" multiple hidden>
+        
+        <div id="previewContainer" class="preview-grid"></div>
+    </main>
+
+    <nav class="floating-controls card-style">
+        <div class="control-group">
+            <input type="text" id="fileName" placeholder="Nama file output...">
+        </div>
+        
+        <div class="control-group" title="Kualitas Kompresi (Kiri: Rendah, Kanan: Tinggi)">
+            <label for="qualitySlider" style="font-size: 12px; margin-bottom: 2px; color: #5a4a42;">Kualitas: <span id="qualityValue">90%</span></label>
+            <input type="range" id="qualitySlider" min="0.1" max="1" step="0.1" value="0.9">
+        </div>
+
+        <div class="control-group">
+            <select id="format">
+                <option value="pdf">PDF (Gabung)</option>
+                <option value="png">PNG (Banyak file = ZIP)</option>
+                <option value="jpeg">JPEG (Banyak file = ZIP)</option>
+                <option value="webp">WEBP (Banyak file = ZIP)</option>
+            </select>
+        </div>
+
+        <button id="convertBtn">Mulai Proses</button>
+    </nav>
+
+    <script src="main.js"></script>
+</body>
+</html>

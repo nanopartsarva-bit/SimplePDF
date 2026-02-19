@@ -1,0 +1,42 @@
+* { box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; margin: 0; padding: 0; }
+body { min-height: 100vh; padding: 30px 30px 140px 30px; color: #4a3f35; position: relative; overflow-x: hidden; }
+
+#bgCanvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; background: #fdfcf8; }
+
+/* Overlay Drop Zone Global */
+.drop-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(212, 175, 55, 0.8); color: white; font-size: 36px; font-weight: bold; display: flex; justify-content: center; align-items: center; z-index: 9999; opacity: 0; pointer-events: none; transition: opacity 0.3s; border: 10px dashed white; }
+.drop-overlay.active { opacity: 1; pointer-events: all; }
+
+.card-style { background: rgba(255, 255, 255, 0.7); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.6); box-shadow: 0 8px 32px 0 rgba(161, 144, 120, 0.2); }
+
+.gallery-board { display: flex; flex-wrap: wrap; gap: 25px; align-items: flex-start; min-height: 200px; }
+
+.upload-trigger { width: 160px; height: 160px; border-radius: 20px; display: flex; flex-direction: column; justify-content: center; align-items: center; cursor: pointer; transition: all 0.3s ease; color: #8c7b66; border: 2px dashed #cbbba8; }
+.upload-trigger:hover { transform: translateY(-5px); border-color: #d4af37; color: #d4af37; }
+.icon-plus { font-size: 48px; font-weight: 300; }
+
+.preview-grid { display: flex; flex-wrap: wrap; gap: 20px; }
+
+/* Styling Drag & Drop Item */
+.preview-item { position: relative; width: 160px; height: 160px; border-radius: 20px; overflow: hidden; transition: transform 0.2s, box-shadow 0.2s; cursor: grab; background: #fff; }
+.preview-item:active { cursor: grabbing; }
+.preview-item.dragging { opacity: 0.5; transform: scale(0.95); box-shadow: 0 5px 15px rgba(0,0,0,0.2); }
+.preview-item.drag-over { border: 3px solid #d4af37; transform: scale(1.05); }
+
+.preview-item img { width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+
+.remove-btn { position: absolute; top: 8px; right: 8px; background: rgba(255, 71, 87, 0.9); color: white; border: none; border-radius: 50%; width: 28px; height: 28px; cursor: pointer; font-weight: bold; transition: transform 0.2s; z-index: 20; }
+.remove-btn:hover { transform: scale(1.15); }
+
+/* Panel Kontrol Bawah */
+.floating-controls { position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%); padding: 15px 25px; border-radius: 50px; display: flex; gap: 15px; align-items: center; z-index: 100; width: 95%; max-width: 800px; flex-wrap: wrap; justify-content: center; }
+.control-group { display: flex; flex-direction: column; flex-grow: 1; min-width: 150px; }
+
+.floating-controls input[type="text"], .floating-controls select { border: none; background: rgba(255, 255, 255, 0.9); padding: 12px 20px; border-radius: 30px; outline: none; font-size: 14px; color: #5a4a42; width: 100%; }
+.floating-controls input[type="range"] { width: 100%; cursor: pointer; }
+
+.floating-controls button { background: linear-gradient(45deg, #d4af37, #8B4513); color: white; border: none; padding: 12px 30px; border-radius: 30px; font-weight: 600; cursor: pointer; transition: all 0.3s; white-space: nowrap; }
+.floating-controls button:hover { box-shadow: 0 5px 15px rgba(212, 175, 55, 0.4); transform: translateY(-2px); }
+.floating-controls button:disabled { background: #ccc; cursor: wait; transform: none; box-shadow: none; }
+
+@media (max-width: 768px) { .floating-controls { flex-direction: column; border-radius: 20px; } }
